@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,105 +6,70 @@
   <title>VibeWalls — Живые обои и заставки 9:16</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --surface: #141822;
-      --surface-hover: #1c2230;
-      --border: #252c3d;
+      --bg: #0b0e14;
+      --card-bg: #131823;
+      --border: #1f2937;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #6366f1;
-      --accent-hover: #4f46e5;
+      --accent-hover: #818cf8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #171e31 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
     }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(11, 13, 18, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-    }
-
-    .header-inner {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
+      padding: 20px 20px 10px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 12px;
     }
 
     .logo {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.5px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .logo span {
-      background: linear-gradient(135deg, #818cf8, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
     .badge {
       font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(99, 102, 241, 0.16);
+      background: rgba(99, 102, 241, 0.2);
       color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.35);
-    }
-
-    .vip-btn {
-      font-size: 0.85rem;
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
       font-weight: 600;
-      color: #fff;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      transition: opacity 0.2s;
-    }
-
-    .vip-btn:hover { opacity: 0.9; }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px 20px 60px;
     }
 
     .hero {
+      max-width: 780px;
+      margin: 20px auto 28px;
       text-align: center;
-      margin-bottom: 24px;
+      padding: 0 20px;
     }
 
     .hero h1 {
-      font-size: 1.8rem;
-      margin-bottom: 8px;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      margin-bottom: 10px;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 560px;
-      margin: 0 auto;
+      font-size: 0.98rem;
     }
 
     .filters {
@@ -113,24 +77,24 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 28px;
+      margin-top: 20px;
     }
 
     .filter-btn {
-      background: var(--surface);
+      background: var(--card-bg);
       color: var(--muted);
       border: 1px solid var(--border);
       padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
       cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
       transition: all 0.2s;
     }
 
     .filter-btn:hover {
       color: var(--text);
-      border-color: #4b5563;
+      border-color: var(--accent);
     }
 
     .filter-btn.active {
@@ -139,14 +103,27 @@
       border-color: var(--accent);
     }
 
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px 60px;
+    }
+
+    #status {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 20px;
+      font-size: 0.95rem;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
     }
 
     .card {
-      background: var(--surface);
+      background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
@@ -157,17 +134,16 @@
 
     .card:hover {
       transform: translateY(-4px);
-      border-color: rgba(99, 102, 241, 0.55);
+      border-color: rgba(99, 102, 241, 0.5);
     }
+
+    .card.hidden { display: none; }
 
     .preview {
       position: relative;
       aspect-ratio: 9 / 16;
-      background: #1a1f2e;
+      background: #0d111a;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .preview img,
@@ -178,48 +154,38 @@
       display: block;
     }
 
-    .placeholder-art {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: rgba(255,255,255,0.92);
-    }
-
     .tag-type {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(11, 13, 18, 0.78);
+      background: rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(6px);
       color: #fff;
       font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.12);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 2;
+      text-transform: uppercase;
     }
 
     .card-body {
-      padding: 12px 14px 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-between;
     }
 
     .card-title {
-      font-size: 0.96rem;
-      font-weight: 600;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 2px;
     }
 
     .card-meta {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
@@ -230,8 +196,8 @@
       background: var(--accent);
       color: #fff;
       font-weight: 600;
-      font-size: 0.88rem;
-      padding: 10px;
+      font-size: 0.9rem;
+      padding: 10px 14px;
       border-radius: 10px;
       transition: background 0.2s;
     }
@@ -242,141 +208,154 @@
       text-align: center;
       color: var(--muted);
       font-size: 0.82rem;
-      padding: 24px 20px;
+      padding: 24px 20px 36px;
       border-top: 1px solid var(--border);
     }
 
     @media (max-width: 520px) {
       .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .hero h1 { font-size: 1.4rem; }
       .card-body { padding: 10px; }
+      .dl-btn { padding: 8px 10px; font-size: 0.82rem; }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="header-inner">
-      <div class="logo">
-        <span>VibeWalls</span>
-        <span class="badge">9:16 Free</span>
-      </div>
-      <!-- Позже сюда можно вставить ссылку на Boosty / Gumroad / Telegram -->
-      <a class="vip-btn" href="#soon" onclick="alert('Раздел с премиум-паками скоро откроется!'); return false;">
-        VIP-паки (скоро)
-      </a>
-    </div>
+    <div class="logo">VibeWalls <span class="badge">9:16 Free</span></div>
+    <span class="badge">Автообновление</span>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1>Живые обои и заставки для телефона</h1>
-      <p>Бесплатная коллекция вертикальных роликов (MP4) и обоев без водяных знаков. Скачивай и ставь на экран блокировки.</p>
-    </section>
-
-    <div class="filters" id="filters">
+  <section class="hero">
+    <h1>Живые обои и заставки для телефона</h1>
+    <p>Бесплатная коллекция вертикальных роликов и обоев без водяных знаков. Скачивай и ставь на экран блокировки.</p>
+    <div class="filters">
       <button class="filter-btn active" data-filter="all">Все</button>
       <button class="filter-btn" data-filter="video">Живые (Видео)</button>
       <button class="filter-btn" data-filter="image">Картинки</button>
+      <button class="filter-btn" data-filter="nature">Природа</button>
       <button class="filter-btn" data-filter="space">Космос</button>
       <button class="filter-btn" data-filter="neon">Неон</button>
     </div>
+  </section>
 
-    <div class="grid" id="grid">
-
-      <!-- КАРТОЧКА 1 (Пример видео) -->
-      <article class="card" data-category="video neon">
-        <div class="preview">
-          <span class="tag-type">MP4 • 8 сек</span>
-          <!-- Когда загрузишь свой файл, замени div ниже на:
-               <video src="videos/neon-rain.mp4" autoplay loop muted playsinline></video> -->
-          <div class="placeholder-art" style="background: linear-gradient(160deg, #1e1b4b, #9d174d);">
-            Неоновый дождь<br><small style="opacity:.7;font-weight:400;margin-top:6px;">(Место под твоё видео)</small>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <div class="card-title">Неоновый дождь</div>
-            <div class="card-meta">1080×1920 • Живые обои</div>
-          </div>
-          <a class="dl-btn" href="videos/neon-rain.mp4" download>Скачать MP4</a>
-        </div>
-      </article>
-
-      <!-- КАРТОЧКА 2 (Пример космоса) -->
-      <article class="card" data-category="video space">
-        <div class="preview">
-          <span class="tag-type">MP4 • 8 сек</span>
-          <div class="placeholder-art" style="background: linear-gradient(160deg, #020617, #312e81, #0ea5e9);">
-            Туманность 9:16<br><small style="opacity:.7;font-weight:400;margin-top:6px;">(Место под твоё видео)</small>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <div class="card-title">Глубокий космос</div>
-            <div class="card-meta">1080×1920 • Живые обои</div>
-          </div>
-          <a class="dl-btn" href="videos/deep-space.mp4" download>Скачать MP4</a>
-        </div>
-      </article>
-
-      <!-- КАРТОЧКА 3 (Пример картинки) -->
-      <article class="card" data-category="image neon">
-        <div class="preview">
-          <span class="tag-type">JPG • 4K</span>
-          <div class="placeholder-art" style="background: linear-gradient(160deg, #0f172a, #06b6d4, #6366f1);">
-            Кибер-сити<br><small style="opacity:.7;font-weight:400;margin-top:6px;">(Место под картинку)</small>
-          </div>
-        </div>
-        <div class="card-body">
-          <div>
-            <div class="card-title">Ночной мегаполис</div>
-            <div class="card-meta">1440×2560 • Обои</div>
-          </div>
-          <a class="dl-btn" href="images/cyber-city.jpg" download>Скачать JPG</a>
-        </div>
-      </article>
-
-      <!-- КАРТОЧКА 4 (Пример космоса - картинка) -->
-      <article class="card" data-category="image space">
-        <div class="preview">
-          <span class="tag-type">JPG • 4K</span>
-          <img src="planet-orbit.jpg" alt="Кольца Сатурна">
-        
-      
-        </div>
-        <div class="card-body">
-          <div>
-            <div class="card-title">Орбита планеты</div>
-            <div class="card-meta">1440×2560 • Обои</div>
-          </div>
-          <a class="dl-btn" href="planet-orbit.jpg" download>Скачать JPG</a>
-        </div>
-      </article>
-
-    </div>
+  <main>
+    <div id="status">Загружаю коллекцию...</div>
+    <div class="grid" id="gallery"></div>
   </main>
 
   <footer>
-    © 2026 VibeWalls • Все материалы созданы для личного использования
+    © 2026 VibeWalls • Новые обои появляются автоматически после загрузки на GitHub
   </footer>
 
   <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
+    const REPO_USER = 'genesimmons05101982-dot';
+    const REPO_NAME = 'live-walls';
 
-    buttons.forEach(btn => {
+    const IMAGE_EXT = ['jpg', 'jpeg', 'png', 'webp'];
+    const VIDEO_EXT = ['mp4', 'webm', 'mov'];
+
+    const galleryEl = document.getElementById('gallery');
+    const statusEl = document.getElementById('status');
+
+    function formatTitle(filename) {
+      return filename
+        .replace(/\.[^/.]+$/, '')
+        .replace(/[-_]+/g, ' ')
+        .trim()
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function detectCategories(name, isVideo) {
+      const lower = name.toLowerCase();
+      const cats = [isVideo ? 'video' : 'image'];
+
+      if (/(nature|forest|sea|ocean|rain|sky|cloud|tree|river|sunset|snow|природа|лес|море|дождь|небо|снег)/.test(lower)) {
+        cats.push('nature');
+      }
+      if (/(space|planet|saturn|moon|star|nebula|galaxy|космос|планета|луна|сатурн)/.test(lower)) {
+        cats.push('space');
+      }
+      if (/(neon|cyber|city|night|неон|кибер|город)/.test(lower)) {
+        cats.push('neon');
+      }
+      return cats.join(' ');
+    }
+
+    function createCard(file) {
+      const ext = file.name.split('.').pop().toLowerCase();
+      const isVideo = VIDEO_EXT.includes(ext);
+      const title = formatTitle(file.name);
+      const categories = detectCategories(file.name, isVideo);
+      const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+
+      const mediaHtml = isVideo
+        ? `<video src="${file.name}" autoplay loop muted playsinline preload="metadata"></video>`
+        : `<img src="${file.name}" alt="${title}" loading="lazy">`;
+
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.dataset.category = categories;
+      card.innerHTML = `
+        <div class="preview">
+          <span class="tag-type">${isVideo ? 'Видео • ' : ''}${ext}</span>
+          ${mediaHtml}
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-title">${title}</div>
+            <div class="card-meta">${ext.toUpperCase()} • ${sizeMb} МБ</div>
+          </div>
+          <a class="dl-btn" href="${file.name}" download>Скачать ${ext.toUpperCase()}</a>
+        </div>
+      `;
+      return card;
+    }
+
+    async function loadGallery() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_USER}/${REPO_NAME}/contents/`);
+        if (!res.ok) throw new Error('Не удалось получить список файлов');
+        const items = await res.json();
+
+        const mediaFiles = items.filter(item => {
+          if (item.type !== 'file') return false;
+          const ext = item.name.split('.').pop().toLowerCase();
+          return IMAGE_EXT.includes(ext) || VIDEO_EXT.includes(ext);
+        });
+
+        if (mediaFiles.length === 0) {
+          statusEl.textContent = 'Пока нет ни одной картинки или видео. Загрузи файлы в репозиторий!';
+          return;
+        }
+
+        statusEl.style.display = 'none';
+        mediaFiles.forEach(file => galleryEl.appendChild(createCard(file)));
+      } catch (err) {
+        statusEl.textContent = 'Ошибка загрузки списка файлов. Обнови страницу чуть позже.';
+        console.error(err);
+      }
+    }
+
+    // Фильтры
+    document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-
         const filter = btn.dataset.filter;
-        cards.forEach(card => {
+
+        document.querySelectorAll('.card').forEach(card => {
           const cats = card.dataset.category.split(' ');
-          card.style.display = (filter === 'all' || cats.includes(filter)) ? 'flex' : 'none';
+          if (filter === 'all' || cats.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
         });
       });
     });
+
+    loadGallery();
   </script>
 </body>
 </html>
